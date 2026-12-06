@@ -3,6 +3,7 @@ package dta.frame;
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import javax.swing.table.DefaultTableModel;
+import javax.swing.plaf.basic.BasicButtonUI;
 import java.awt.*;
 
 public final class UIUtils {
@@ -23,14 +24,47 @@ public final class UIUtils {
         header.add(h); header.add(s); page.add(header, BorderLayout.NORTH);
         return page;
     }
+    /**
+     * Applique un style fiable aux boutons, même avec le Look & Feel Windows/Nimbus.
+     * Certains Look & Feel ignorent setBackground() sur JButton et peuvent donc
+     * afficher du texte blanc sur un fond blanc. BasicButtonUI respecte les
+     * couleurs définies ici.
+     */
+    public static void styleButton(JButton button, Color background, Color foreground,
+                                   Font font, EmptyBorder padding) {
+        button.setUI(new BasicButtonUI());
+        button.setOpaque(true);
+        button.setContentAreaFilled(true);
+        button.setBorderPainted(false);
+        button.setFocusPainted(false);
+        button.setRolloverEnabled(false);
+        button.setBackground(background);
+        button.setForeground(foreground);
+        button.setFont(font);
+        button.setBorder(padding);
+        button.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+    }
+
     public static JButton button(String text) {
-        JButton b = new JButton(text); b.setFocusPainted(false); b.setFont(new Font("SansSerif", Font.BOLD, 12));
-        b.setBackground(BLUE); b.setForeground(Color.WHITE); b.setBorder(new EmptyBorder(9, 14, 9, 14));
+        JButton b = new JButton(text);
+        styleButton(b, BLUE, Color.WHITE,
+                new Font("SansSerif", Font.BOLD, 12), new EmptyBorder(9, 14, 9, 14));
         return b;
     }
+
     public static JButton secondaryButton(String text) {
-        JButton b = new JButton(text); b.setFocusPainted(false); b.setFont(new Font("SansSerif", Font.PLAIN, 12));
-        b.setBackground(new Color(230, 235, 243)); b.setForeground(TEXT); b.setBorder(new EmptyBorder(9, 14, 9, 14));
+        JButton b = new JButton(text);
+        styleButton(b, new Color(230, 235, 243), TEXT,
+                new Font("SansSerif", Font.PLAIN, 12), new EmptyBorder(9, 14, 9, 14));
+        return b;
+    }
+
+    public static JButton sidebarButton(String text, boolean selected) {
+        JButton b = new JButton(text);
+        b.setHorizontalAlignment(SwingConstants.LEFT);
+        styleButton(b, selected ? BLUE : NAVY, Color.WHITE,
+                new Font("SansSerif", selected ? Font.BOLD : Font.PLAIN, 13),
+                new EmptyBorder(10, 12, 10, 8));
         return b;
     }
     public static DefaultTableModel model(String... columns) {

@@ -30,7 +30,8 @@ CREATE TABLE IF NOT EXISTS produits (
 CREATE TABLE IF NOT EXISTS utilisateurs (
     id INT AUTO_INCREMENT PRIMARY KEY,
     login VARCHAR(60) NOT NULL UNIQUE,
-    password_hash CHAR(64) NOT NULL
+    password_hash CHAR(64) NOT NULL,
+    role VARCHAR(20) NOT NULL DEFAULT 'EMPLOYE'
 ) ENGINE=InnoDB;
 
 CREATE TABLE IF NOT EXISTS ventes (
@@ -67,5 +68,5 @@ SELECT 'Client Démo', '0600000000', 'demo@example.com'
 WHERE NOT EXISTS (SELECT 1 FROM clients WHERE email = 'demo@example.com');
 
 -- Compte administrateur : login admin / mot de passe admin123
-INSERT IGNORE INTO utilisateurs(login, password_hash)
-VALUES ('admin', SHA2('admin123', 256));
+INSERT IGNORE INTO utilisateurs(login, password_hash, role)
+VALUES ('admin', SHA2('admin123', 256), 'ADMIN_SUP');
