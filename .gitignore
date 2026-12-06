@@ -2,3 +2,25 @@
 /dist/
 /nbproject/private/
 /lib/*.jar
+# NetBeans specific files
+nbproject/private/
+build/
+nbbuild/
+dist/
+nbdist/
+.nb-gradle/
+
+# Compiled Java files
+*.class
+*.jar
+*.war
+*.ear
+
+# Environment variables and local secrets
+.env
+*.properties.local
+config.properties
+
+# OS generated files
+.DS_Store
+Thumbs.db
