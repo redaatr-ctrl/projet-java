@@ -2,6 +2,8 @@
 
 Ce projet est configuré comme un **projet Java avec Ant** pour Apache NetBeans.
 Il contient les écrans Swing, les classes métier, les DAO JDBC et le script MySQL.
+login: admin
+password:admin123
 
 ## 1. Prérequis
 - Apache NetBeans avec Java SE.
